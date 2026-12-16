@@ -58,4 +58,9 @@ class Ticket extends Model
     {
         return $this->hasMany(TicketMessage::class);
     }
+
+    public function escalations(): HasMany
+    {
+        return $this->hasMany(TicketEscalation::class);
+    }
 }

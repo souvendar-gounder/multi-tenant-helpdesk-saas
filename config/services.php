@@ -35,4 +35,34 @@ return [
         ],
     ],
 
+    'gemini' => [
+        'key' => env('GEMINI_API_KEY'),
+        'model' => env('GEMINI_MODEL', 'gemini-2.0-flash'),
+        'base_url' => env('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta'),
+        'timeout' => (int) env('GEMINI_TIMEOUT', 15),
+        'connect_timeout' => (int) env('GEMINI_CONNECT_TIMEOUT', 5),
+        'requests_per_minute' => (int) env('GEMINI_REQUESTS_PER_MINUTE', 10),
+        'queue_connection' => env('GEMINI_QUEUE_CONNECTION', 'redis'),
+        'queue' => env('GEMINI_QUEUE', 'triage'),
+    ],
+
+    'stripe' => [
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+        'webhook_tolerance' => (int) env('STRIPE_WEBHOOK_TOLERANCE', 300),
+        'plans' => [
+            'free' => env('STRIPE_PRICE_FREE', 'price_free'),
+            'pro' => env('STRIPE_PRICE_PRO', 'price_pro'),
+            'enterprise' => env('STRIPE_PRICE_ENTERPRISE', 'price_enterprise'),
+        ],
+    ],
+
+    'razorpay' => [
+        'webhook_secret' => env('RAZORPAY_WEBHOOK_SECRET'),
+        'plans' => [
+            'free' => env('RAZORPAY_PLAN_FREE', 'plan_free'),
+            'pro' => env('RAZORPAY_PLAN_PRO', 'plan_pro'),
+            'enterprise' => env('RAZORPAY_PLAN_ENTERPRISE', 'plan_enterprise'),
+        ],
+    ],
+
 ];

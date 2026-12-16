@@ -17,6 +17,9 @@ class Company extends Model
         'slug',
         'plan',
         'stripe_or_razorpay_customer_id',
+        'billing_provider',
+        'subscription_status',
+        'current_period_end',
         'trial_ends_at',
     ];
 
@@ -24,6 +27,7 @@ class Company extends Model
     {
         return [
             'trial_ends_at' => 'datetime',
+            'current_period_end' => 'datetime',
         ];
     }
 

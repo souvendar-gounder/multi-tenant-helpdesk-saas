@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Jobs\TriageTicketJob;
 use App\Models\Ticket;
 use App\Models\TicketMessage;
 use App\Models\User;
@@ -101,6 +102,11 @@ final class TicketService
                 'is_internal_note' => false,
                 'attachments' => null,
             ]);
+
+            TriageTicketJob::dispatch($ticket->id, (int) $ticket->company_id)
+                ->onConnection((string) config('services.gemini.queue_connection', 'redis'))
+                ->onQueue((string) config('services.gemini.queue', 'triage'))
+                ->afterCommit();
 
             return $ticket->load(self::RELATIONS);
         });
