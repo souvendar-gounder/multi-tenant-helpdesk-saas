@@ -1,0 +1,54 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Consolas", monospace;
+  --color-background: #f6f7f9;
+  --color-foreground: #17202a;
+  --color-surface: #ffffff;
+  --color-surface-muted: #fbfcfd;
+  --color-border: #dbe2ea;
+  --color-border-strong: #c6d2de;
+  --color-muted: #5f6f7f;
+  --color-primary: #1f5f8f;
+  --color-primary-foreground: #ffffff;
+  --color-danger: #b24a4a;
+  --color-success: #3f7a5c;
+  --color-warning: #a86a2a;
+  --shadow-panel: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.03);
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-sans);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --color-background: #10161d;
+  --color-foreground: #e7edf3;
+  --color-surface: #151d27;
+  --color-surface-muted: #18222d;
+  --color-border: #2a3744;
+  --color-border-strong: #3a4b5d;
+  --color-muted: #9aaab9;
+  --color-primary: #6ea7d8;
+  --color-primary-foreground: #0f1720;
+  --color-danger: #e07a7a;
+  --color-success: #7ab08f;
+  --color-warning: #e0b06a;
+  --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+body { margin: 0; background: var(--color-background); }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+::selection { background: #d7e7f5; }
+.dark ::selection { background: #28465f; }
